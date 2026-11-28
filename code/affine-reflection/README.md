@@ -25,6 +25,9 @@ negating finite counterexample packages; arbitrary dependent quantifier
 syntax and source-level self-hosting of the checker are outside this model.
 The axiom audit uses only propext and Quot.sound. See
 [`validation-raw.txt`](validation-raw.txt) for the complete validation run.
+The [self-hosting comparison](../../docs/log/2026-11-28-affine-reflection-self-hosting-comparison.md)
+distinguishes this result from pure-BCKI compilation, Willard's arithmetic
+self-justification, and verified replacement of an agent's checker.
 
 ## Original minimal core
 

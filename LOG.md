@@ -737,3 +737,18 @@ See [the analysis note](docs/log/2026-10-24-incompleteness-ex-machina-analysis.m
 - **Artifacts.** [Result and completion audit](docs/log/2026-11-27-raw-self-justifying-machine.md),
   [runnable instructions](code/affine-reflection/README.md),
   [validation record](code/affine-reflection/validation-raw.txt).
+
+## 2026-11-28 — Self-hosting audit and comparison with Willard
+
+- Confirmed that the actual checker is a Lean structural algorithm exposed
+  as a primitive instruction. No pure-BCKI checker or compilation theorem
+  exists; checking the instruction's type is not source-level self-hosting.
+- Compared the specialized H0/H1 package interpretation with Willard's
+  internal arithmetic proof predicates, preserving the distinction between
+  logical self-justification and executable self-hosting.
+- Assessed fixed-checker program replacement, replacement of the checker
+  itself, stronger successor theories, and continuing resource supply.
+  Neither self-consistency nor self-hosting alone supplies those guarantees.
+- Documentation audit only; the existing whole-machine theorems retain
+  their stated scope. No agent capability or compilation result was added.
+- See [the comparison and remaining obligations](docs/log/2026-11-28-affine-reflection-self-hosting-comparison.md).
