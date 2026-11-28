@@ -1,9 +1,10 @@
-# Affine reflection: a concrete self-justifying machine
+# Affine reflection with primitive checking
 
-The current model is the **raw-code machine**, with its own executable
-checker, raw program/type inputs, H0, and one uniform H1 over runtime type
-codes. The checker and evaluator are the same Lean definitions used by the
-whole-system proofs. Read the
+The current model is the **raw-code machine**, with primitive executable
+checking, raw program/type inputs, and specialized H0/H1 certificate packages.
+The checker and evaluator are the same Lean definitions used by the
+whole-system proofs. This is an executable analogue of self-justification;
+it does not implement Willard's internal arithmetic proof predicate. Read the
 [construction and completion audit](../../docs/log/2026-11-27-raw-self-justifying-machine.md).
 
 From this directory, using the installed Lean 4.32.1 toolchain:
@@ -29,9 +30,29 @@ The [self-hosting comparison](../../docs/log/2026-11-28-affine-reflection-self-h
 distinguishes this result from pure-BCKI compilation, Willard's arithmetic
 self-justification, and verified replacement of an agent's checker.
 
+The [design review](../../docs/log/2026-11-28-affine-reflection-design-review.md)
+adds kernel-checked counterexamples to trusting a checker's type or self-test,
+a precise acceptance-refinement condition, an equivalent constant-result
+implementation of `checkPair`, and Lean typing for every state of the W loop.
+It also tightens the still-unmet BCKI compilation criterion.
+
+To check the review additions after building `RawMachine.olean`:
+
+```sh
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o Decrease.olean Decrease.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o Soundness.olean Soundness.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o RawReview.olean RawReview.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o UnsafeTyping.olean UnsafeTyping.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true ReviewChecks.lean
+```
+
+See [review validation](validation-review.txt) and the
+[initial failing acceptance checks](validation-review-red.txt). The safe
+machine's definitions and operational rules are unchanged by this review.
+
 ## Original minimal core
 
-A concrete combinator calculus with executable self-interpretation and a
+A concrete combinator calculus with primitive typed unquotation and a
 four-step inconsistency loop when duplication is added. The complete design,
 proofs, and limitations are in the
 [research note](../../docs/log/2026-11-27-affine-reflection.md).
@@ -59,10 +80,11 @@ and `Quot.sound`; H1 needs neither. There is no `sorry` or classical choice.
 `machine.py` implements finite syntax, an external unification-based type
 checker, rewriting, and affine bracket abstraction. Python inference has
 tests but **no verified refinement theorem** to Lean's declarative relation.
-That original object language has typed quotations, not an internal raw-code
-checker. Its H1 is a type-indexed schema. The raw-code extension above closes
-these two gaps using an annotated checker and exact dependent packages; it
-does not rely on the original Python inference implementation.
+That original object language has typed quotations, not a raw-code checking
+instruction. Its H1 is a type-indexed schema. The raw-code extension adds an
+annotated primitive checker and a single runtime-typed evidence package; it
+does not rely on the original Python inference implementation. General
+internal formulas about checking and source-level self-hosting remain absent.
 
 The tests cover all eight safe contraction rules, all primitive typing
 schemes, composition and self-interpretation, both typed consistency

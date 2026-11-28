@@ -10,6 +10,12 @@ with whole-checker consistency and evaluator proofs. The open obligations
 below describe this initial core experiment; the continuation records which
 were closed and the exact scope of that result.
 
+**Review clarification (2026-11-28):** `E <t> -> t` is primitive unquotation,
+not an interpreter implemented in BCKI. The
+[design review](2026-11-28-affine-reflection-design-review.md) also adds Lean
+typing proofs for every state of the original W cycle; that typing was
+previously established only by the Python checker.
+
 ## Result and scope
 
 There is a small, total combinator calculus with a primitive evaluator for

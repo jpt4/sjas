@@ -1,0 +1,24 @@
+Review acceptance specifications before implementation
+$ /home/jpt4/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true ReviewChecks.lean
+ReviewChecks.lean:2:0: error: unknown module prefix 'RawReview'
+
+No directory 'RawReview' or file 'RawReview.olean' in the search path entries:
+.
+/home/jpt4/.elan/toolchains/leanprover--lean4---v4.32.1/lib/lean
+
+exit=1
+
+Additional self-acceptance specification before proof
+$ /home/jpt4/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true ReviewChecks.lean
+ReviewChecks.lean:15:2: error(lean.unknownIdentifier): Unknown identifier `self_check_not_refines`
+'RawReflection.Review.typed_checker_not_refines' depends on axioms: [propext, Quot.sound]
+ReviewChecks.lean:43:14: error(lean.unknownIdentifier): Unknown constant `self_check_not_refines`
+'RawReflection.Review.refines_run' depends on axioms: [propext, Quot.sound]
+'RawReflection.Review.refines_no_pair' depends on axioms: [propext, Quot.sound]
+'RawReflection.Review.seal_bot_rejects' depends on axioms: [propext, Quot.sound]
+'RawReflection.Review.no_box_bot' depends on axioms: [propext, Quot.sound]
+'RawReflection.Review.no_opposed' depends on axioms: [propext, Quot.sound]
+'RawReflection.Review.constantPair_equivalent' depends on axioms: [propext, Quot.sound]
+'AffineReflection.UnsafeTyping.cycle_typed' depends on axioms: [propext, Quot.sound]
+
+exit=1

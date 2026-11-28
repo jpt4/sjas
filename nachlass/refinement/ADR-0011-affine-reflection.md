@@ -1,4 +1,4 @@
-# ADR-0011 — Affine combinators with executable self-interpretation
+# ADR-0011 — Affine combinators with primitive code evaluation
 
 Date: 2026-11-27. Status: complete for the specified finite-tree machine,
 including the raw-code extension and its constructive metatheory.
@@ -127,9 +127,10 @@ packages; a general dependent quantifier language is not claimed.
 The checker is an object primitive with a fully specified algorithm, not
 source code compiled into BCKI. Its runtime agreement with the checker used
 in the theorem holds for every raw input and type. That is the precise sense
-in which the raw-code gap is closed. The finite-tree machine meets the user's
-request for a concrete executable analogue; no further implementation is
-required to exhibit that model.
+in which the raw-input and uniform-package gaps are closed. The finite-tree
+machine exhibits the scoped executable analogue. It does not meet the later
+explicit requirement of pure-BCKI self-hosting, nor does it implement an
+internal arithmetic proof predicate. The review below sharpens these limits.
 
 Behavioral examples include checking the checker, sealing H1, and executing
 a checked checker to check H1. The axiom audit exposed classical choice in
@@ -142,3 +143,63 @@ The [scope audit and evidence](../../docs/log/2026-11-27-raw-self-justifying-mac
 record the whole result. The original core's historical open-obligation
 paragraph above is superseded for the raw machine, not retroactively
 reinterpreted as a proof about the Python checker.
+
+## Review refinement (2026-11-28; acceptance criteria)
+
+The requested design review will preserve the current machine and make the
+remaining boundaries executable or kernel-checkable. No new primitive,
+self-hosting compiler, or agent architecture is authorized by these claims.
+
+1. Exhibit correctly typed constant-true and constant-false checker programs.
+   Prove that function typing does not imply correct checking, and separate
+   acceptance soundness from completeness.
+2. Define a precise replacement condition: every program accepted by a
+   candidate must be accepted at the same type by the existing checker.
+   Prove the resulting H0/H1 and evaluator guarantees in Lean. These are
+   metatheorems under the existing operational semantics, not internal
+   replacement certificates or soundness of a changed instruction set.
+3. Prove that `seal Bot` and `checkPair` always reject, and give an existing
+   object-language constant implementation equivalent to `checkPair` on
+   all raw inputs. Document that this uses an external consistency theorem,
+   removes checking work but is not a measured speedup or a BCKI compiler.
+4. Close the original W counterexample's evidence gap: its reduction cycle
+   is kernel-checked, but its unsafe type assignment was only Python-tested.
+   Give a separate Lean typing relation adding exactly W and prove the
+   existing cycle is typed at Bot, without changing the safe checker.
+5. Refine the explanation: primitive unquotation is not a source-implemented
+   self-interpreter; the package interpretation is not an internal arithmetic
+   consistency formula. A BCKI compilation claim needs a fixed, faithful,
+   structural raw encoding that does not perform checking in preprocessing.
+
+Write acceptance checks before these proof extensions, retain a red result,
+then compile the added proofs and checks with warnings treated as errors.
+Audit theorem axioms and rerun the existing Lean checks and Python regressions.
+Update the scope discussion and append an after-action report with actual
+results. These refinements remain on `research/affine-reflection`.
+
+### Review after-action report
+
+All five review criteria are met. `RawReview.lean` proves that checker typing
+and self-acceptance together are insufficient, separates one-way acceptance
+refinement from exact checking, and transfers H0/H1 and existing evaluator
+guarantees under the stated refinement condition. It proves the empty refuter
+domains and gives a constant-result implementation equivalent to `checkPair`
+at the raw-call interface. These are Lean metatheorems, not new internal
+replacement certificates, and no performance comparison was run.
+
+`UnsafeTyping.lean` adds a separate typing relation with W and proves every
+state of the original infinite cycle has type Bot. The production checker
+and all safe operational rules remain unchanged.
+
+The 16 acceptance examples in `ReviewChecks.lean` pass after recorded red
+runs. Fresh compilation of the seven Lean modules, the existing demo and
+35 raw examples, and the 11 Python regressions all passed. All 25 public
+added theorems have audited dependencies confined to propext/Quot.sound or
+none; no sorry, classical choice, or native-decide axiom was introduced.
+
+The documentation now calls E primitive unquotation, distinguishes external
+package interpretation from internal arithmetic formulas, and fixes the
+structural-encoding requirement for a future BCKI checker. Pure-BCKI
+self-hosting and useful agent self-improvement remain unproved.
+See [the review](../../docs/log/2026-11-28-affine-reflection-design-review.md)
+and [validation](../../code/affine-reflection/validation-review.txt).

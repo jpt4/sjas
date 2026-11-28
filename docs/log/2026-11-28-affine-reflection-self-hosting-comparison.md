@@ -4,6 +4,11 @@ Source audit: `research/affine-reflection` at `3185da01`, 2026-11-28.
 This is an assessment of the implemented model, not a new implementation or
 a claim that the remaining compilation problem has been solved.
 
+The subsequent [design review](2026-11-28-affine-reflection-design-review.md)
+adds formal counterexamples and refinement theorems. It also tightens the
+encoding criterion below and clarifies primitive unquotation versus a
+source-implemented interpreter.
+
 ## Finding
 
 The machine is **not self-hosting under the requested criterion that its
@@ -57,6 +62,13 @@ itself. The term cannot call `check`, `E`, or another host algorithm as a
 remaining primitive. A self-hosting claim also needs to account for how the
 checker is represented and accepted in its own source language. The
 representation and typing/reflection theorems must cover that implementation.
+
+The equation alone is insufficient without constraints on `encode`: an
+encoder must not perform the checking work or insert its answer into the
+input representation. The review requires a fixed faithful structural
+encoding of raw syntax, independent of `infer`, with explicit treatment of
+invalid inputs and type annotations. Checking a represented instruction is
+also separate from implementing the represented algorithm.
 
 No such compiler, term, or simulation proof exists here. This audit does not
 prove impossibility for every possible BCKI data encoding. Pure BCKI's
@@ -139,6 +151,12 @@ such as exact acceptance equivalence with the old checker, or a proved
 safety-preserving relation. Our language has no developed internal language
 for stating and proving that replacement obligation.
 
+The review now formalizes one sufficient condition in Lean: every acceptance
+by the candidate implies acceptance at the same type by the existing checker.
+This transfers H0/H1 and the existing evaluator's guarantees. It permits a
+more conservative checker, so it does not ensure completeness or improvement.
+Changing the evaluator or primitive rules would require a further proof.
+
 **Strengthening reasoning.** A consistency statement for the current theory
 does not automatically justify additional axioms, a stronger successor
 checker, or the truth of every accepted proposition. Separate reflection,
@@ -152,6 +170,11 @@ would then be additional semantics to specify and verify. The current model
 does not establish an indefinitely continuing lineage. Simply restoring
 unrestricted duplication is not a valid repair: the original reflected core
 has a checked four-step loop at `Bot` when `W` is added.
+
+The review has now kernel-checked the type of every state in that loop as
+well as its reductions. This counterexample relies on the existing reflected
+negative recursive type; it is not a claim that duplication is unsafe in
+every typed language.
 
 Yudkowsky and Herreshoff discuss a related resource-descent problem for a
 Willard-style route in section 4.2, while treating a possible observed-resource

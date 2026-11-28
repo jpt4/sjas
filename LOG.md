@@ -752,3 +752,31 @@ See [the analysis note](docs/log/2026-10-24-incompleteness-ex-machina-analysis.m
 - Documentation audit only; the existing whole-machine theorems retain
   their stated scope. No agent capability or compilation result was added.
 - See [the comparison and remaining obligations](docs/log/2026-11-28-affine-reflection-self-hosting-comparison.md).
+
+## 2026-11-28 — Design review sharpens claims and adds behavioral proofs
+
+- **Corrected scope.** Distinguished primitive unquotation from a
+  source-implemented interpreter, and the external H0/H1 package reading
+  from internal arithmetic formulas about the checker. A future BCKI
+  compilation must use structural raw encoding without hidden type checking.
+- **Counterexamples.** Added accepted constant-true/constant-false checker
+  programs. Lean proves that type checking plus a successful self-test does
+  not ensure verifier correctness; rejecting everything is acceptance-sound
+  but incomplete.
+- **Replacement contract.** One-way acceptance refinement transfers H0/H1
+  and the existing evaluator's guarantees. This is an external specification;
+  it does not certify new reduction rules or constitute an agent adoption rule.
+- **Specialization.** Proved that seal at Bot and checkPair always reject.
+  Constructed an existing-language constant implementation with the same
+  checkPair results on all raw inputs, eliminating calls to the checker.
+  No speedup or agent benefit was measured; the primitive remains unchanged.
+- **Closed an evidence gap.** Added Lean typing for every state of the
+  already kernel-checked W cycle. That typing previously relied on Python.
+- **Validation.** Recorded failing acceptance specifications, then passed
+  all 16 new examples, original 35 raw examples, demo, and 11 Python tests.
+  All 25 public added theorems passed the dependency audit. The safe machine
+  and its existing proofs are unchanged.
+- **Artifacts.** [Review and refined direction](docs/log/2026-11-28-affine-reflection-design-review.md),
+  [proofs and checks](code/affine-reflection/README.md),
+  [validation](code/affine-reflection/validation-review.txt),
+  [updated ADR/AAR](nachlass/refinement/ADR-0011-affine-reflection.md).

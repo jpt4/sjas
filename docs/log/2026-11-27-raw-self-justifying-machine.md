@@ -1,4 +1,4 @@
-# A concrete machine with executable self-justification
+# Primitive checking and an executable analogue of self-justification
 
 Date: 2026-11-27. Branch: `research/affine-reflection`.
 Continues the [affine-core experiment](2026-11-27-affine-reflection.md)
@@ -6,8 +6,8 @@ and [ADR-0011](../../nachlass/refinement/ADR-0011-affine-reflection.md).
 
 ## Result
 
-The raw-code representation gap in the first experiment is closed for a
-fully specified finite-tree machine. It has its own checker as an executable
+The raw-input and uniform-package gaps in the first experiment are closed for
+a fully specified finite-tree machine. It has its own checker as an executable
 instruction, arbitrary raw program inputs, runtime type codes, total code
 evaluation, and single closed terms representing H0 and uniform H1. The
 consistency theorem covers the actual executable checker for the whole
@@ -25,6 +25,13 @@ has not been compiled into the original BCKI basis; source-level self-hosting
 of that algorithm is not claimed. No theoremhood or consistency oracle is
 present.
 
+**Review clarification (2026-11-28):** the package interpretation and the
+universal checker theorems are established in Lean. This is not a derivation
+of an internally expressed arithmetic consistency formula. Nor is primitive
+unquotation a source-implemented self-interpreter. The
+[design review](2026-11-28-affine-reflection-design-review.md) records these
+distinctions and additional all-input proofs without changing this machine.
+
 ## The representation that matters
 
 Let `C(p,A)` be the machine's actual Boolean checker. Primitive constants
@@ -39,7 +46,8 @@ Opposed = a runtime type code A and raw programs p,q
           accepted by C(p,A) and C(q,A -o Bot)
 ```
 
-These are specialized dependent packages. They are implemented by syntax
+These are specialized checked packages with type-dependent membership. They
+are implemented by syntax
 constructors whose typing checks the stored payloads, not by a convention
 that callers must provide honest inputs. Their representation equations are
 kernel-checked:
@@ -73,9 +81,10 @@ externally to an A chosen in advance.
 
 The object language represents these assertions by negative package types.
 It does not implement a general syntax of dependent products, arbitrary
-first-order formulas, or all of lambda-cert. This is an explicit encoding of
-these two assertions, with exact representation theorems, not a bounded or
-changed consistency predicate.
+first-order formulas, or all of lambda-cert. The literal-package acceptance
+equations are exact for the complete checker. The interpretation of their
+negations is external; the currying lemmas do not themselves construct an
+object-language formula quantifying over raw code or describing `infer`.
 
 ## Concrete syntax and computation
 
