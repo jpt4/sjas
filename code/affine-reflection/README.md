@@ -36,6 +36,18 @@ a precise acceptance-refinement condition, an equivalent constant-result
 implementation of `checkPair`, and Lean typing for every state of the W loop.
 It also tightens the still-unmet BCKI compilation criterion.
 
+The [self-hosting obstruction review](../../docs/log/2026-11-29-affine-self-hosting-obstructions.md)
+goes further: a pure BCKI body cannot have the current checker type, and a
+finite-model argument excludes uniform reencodings at fixed simple types.
+`SelfHosting.lean` proves the native-interface and finite-factorization
+obstructions; the note states the separate semantic argument and its scope.
+Arbitrary untyped or type-indexed encodings remain unresolved.
+
+```sh
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o SelfHosting.olean SelfHosting.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true SelfHostingChecks.lean
+```
+
 To check the review additions after building `RawMachine.olean`:
 
 ```sh

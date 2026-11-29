@@ -9,6 +9,11 @@ adds formal counterexamples and refinement theorems. It also tightens the
 encoding criterion below and clarifies primitive unquotation versus a
 source-implemented interpreter.
 
+The [next review](2026-11-29-affine-self-hosting-obstructions.md) establishes
+obstructions for the current typed interface and uniform encodings at fixed
+simple types. Its conclusions go beyond the absence of an implementation
+reported here, but do not rule out every untyped encoding.
+
 ## Finding
 
 The machine is **not self-hosting under the requested criterion that its

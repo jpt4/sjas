@@ -203,3 +203,49 @@ structural-encoding requirement for a future BCKI checker. Pure-BCKI
 self-hosting and useful agent self-improvement remain unproved.
 See [the review](../../docs/log/2026-11-28-affine-reflection-design-review.md)
 and [validation](../../code/affine-reflection/validation-review.txt).
+
+## Self-hosting obstruction review (2026-11-29; criteria)
+
+Replace the prior absence-of-implementation finding with proved obstructions
+where possible, without claiming impossibility for every untyped encoding.
+Keep the safe machine unchanged and add a separate proof module.
+
+1. Prove that no term consisting only of the existing typed B, C, K, I and
+   application has the current `Raw -> TypeCode -> Bool` interface. Use a
+   propositional interpretation with Raw and TypeCode true and Bool false.
+2. Prove that checking `none A` against `Option B` decides equality of A and B.
+   Show constructively that the actual checker cannot factor all target type
+   codes through any fixed finite set, even with arbitrary access to the raw
+   program argument. Use the infinite family of nested Option types.
+3. Apply the finite-state result to the finite set interpretation of pure
+   simply typed BCKI. State precisely the required uniform source/target type
+   representations and distinguish the Lean-checked finite-state theorem
+   from the paper argument constructing the standard typed semantic model.
+4. Explain why individual simple typability of BCKI terms does not establish
+   a common representation type for an untyped family. Do not promote this
+   restricted obstruction to a theorem about all pure untyped encodings.
+
+Write acceptance specifications first, retain a failing run, then compile the
+proofs with warnings as errors and audit their axioms. Record the actual
+result and the remaining alternatives in the Log and research notes.
+
+### Self-hosting obstruction after-action report
+
+All four criteria are met within their specified scope. `SelfHosting.lean`
+proves the native-interface impossibility, the checker's exact equality probe,
+an infinite family of distinct finite types, constructive bounded pigeonhole,
+and the impossibility of factoring all target type codes through any fixed
+finite set. Applying this to the standard finite set interpretation rules out
+the uniform simply typed BCKI compilation contract with observable Booleans.
+That semantic-model application is a paper proof, separately identified;
+the general finite-factorization theorem and native-interface result are
+kernel-checked. No arbitrary-untyped-encoding impossibility is claimed.
+
+The six acceptance examples were written before implementation and initially
+failed. Fresh compilation and both existing Lean check suites passed. An
+initial choice-dependent injectivity simplification was replaced with explicit
+constructor cases. All six public theorem dependencies are confined to
+propext/Quot.sound or none. No safe instruction or typing rule was changed.
+
+See [the scoped result](../../docs/log/2026-11-29-affine-self-hosting-obstructions.md)
+and [validation](../../code/affine-reflection/validation-self-hosting.txt).

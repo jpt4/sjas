@@ -5,6 +5,13 @@ Reviewed implementation: `3185da01`; previous comparison: `99602052`.
 This review adds proofs and clarifies scope without changing the safe
 machine's syntax, checker, or operational rules.
 
+**Follow-up (2026-11-29):** the
+[self-hosting obstruction review](2026-11-29-affine-self-hosting-obstructions.md)
+now rules out a pure BCKI body at the current checker type and, by a finite-model
+argument, uniform encodings at fixed simple types with observable Booleans.
+The broader untyped encoding problem remains open. The contract below must
+be read with these newly established restrictions.
+
 ## What survives the review
 
 The whole-machine consistency theorem is about the actual executable Lean

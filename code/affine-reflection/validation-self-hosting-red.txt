@@ -1,0 +1,9 @@
+Self-hosting specifications before implementation 2026-11-29T08:29:53.228810+00:00
+$ /home/jpt4/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true SelfHostingChecks.lean
+SelfHostingChecks.lean:2:0: error: unknown module prefix 'SelfHosting'
+
+No directory 'SelfHosting' or file 'SelfHosting.olean' in the search path entries:
+.
+/home/jpt4/.elan/toolchains/leanprover--lean4---v4.32.1/lib/lean
+
+exit=1

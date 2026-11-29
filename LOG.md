@@ -780,3 +780,28 @@ See [the analysis note](docs/log/2026-10-24-incompleteness-ex-machina-analysis.m
   [proofs and checks](code/affine-reflection/README.md),
   [validation](code/affine-reflection/validation-review.txt),
   [updated ADR/AAR](nachlass/refinement/ADR-0011-affine-reflection.md).
+
+## 2026-11-29 — Self-hosting obstructions for the typed BCKI route
+
+- **Native interface.** Proved that pure annotated BCKI/application cannot
+  inhabit the current Raw -> TypeCode -> Bool type, using a separating
+  propositional interpretation valid for every BCKI typing instance.
+- **Unbounded distinction.** The actual checker's query on none A at Option B
+  decides A=B. Constructively proved that no fixed finite abstraction of all
+  target type codes can support its exact answers, even with unrestricted
+  access to the raw program argument.
+- **Uniform encoding obstruction.** Applied the finite-factorization result
+  to the standard finite set model of simply typed BCKI. This rules out one
+  fixed typed checker with fixed simple representation types and ordinary
+  observable Boolean answers. The finite-model application is a paper proof;
+  the native-interface and finite-factorization results are in Lean.
+- **Boundary.** Individual BCKI typability does not establish uniform typing
+  for an infinite encoding family. Arbitrary untyped or type-indexed
+  representations remain unresolved. A richer syntax-processing language
+  would need a new whole-language argument preserving reflection.
+- **Validation.** Six new and 51 existing Lean acceptance examples passed;
+  all six new public theorem dependencies exclude classical choice and sorry.
+  The safe machine remains unchanged.
+- **Artifacts.** [Result and full assumptions](docs/log/2026-11-29-affine-self-hosting-obstructions.md),
+  [proofs](code/affine-reflection/SelfHosting.lean),
+  [validation](code/affine-reflection/validation-self-hosting.txt).
