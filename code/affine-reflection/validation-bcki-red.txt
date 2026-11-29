@@ -1,0 +1,44 @@
+BckiChecks.lean:2:0: error: unknown module prefix 'Bcki'
+
+No directory 'Bcki' or file 'Bcki.olean' in the search path entries:
+.
+/home/jpt4/.elan/toolchains/leanprover--lean4---v4.32.1/lib/lean
+'Bcki.bracket_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+BckiChecks.lean:18:9: error: Function expected at
+  brackets
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  xs
+
+Hint: The identifier `brackets` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+BckiChecks.lean:19:9: error: Function expected at
+  apps
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  (inst env out)
+
+Hint: The identifier `apps` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+BckiChecks.lean:19:45: error: Function expected at
+  updates
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  env
+
+Hint: The identifier `updates` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+BckiChecks.lean:20:2: error(lean.unknownIdentifier): Unknown identifier `brackets_correct`
+BckiChecks.lean:22:43: error: Function expected at
+  closed
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  t
+
+Hint: The identifier `closed` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+BckiChecks.lean:23:22: error(lean.unknownIdentifier): Unknown identifier `inst_closed`

@@ -41,7 +41,28 @@ goes further: a pure BCKI body cannot have the current checker type, and a
 finite-model argument excludes uniform reencodings at fixed simple types.
 `SelfHosting.lean` proves the native-interface and finite-factorization
 obstructions; the note states the separate semantic argument and its scope.
-Arbitrary untyped or type-indexed encodings remain unresolved.
+Full checking with arbitrary untyped or type-indexed encodings remains unresolved.
+
+The [dual syntax experiment](../../docs/log/2026-11-29-dual-syntax-bcki.md)
+establishes a positive component: a fixed pure BCKI program compares arbitrary
+finite trees and every actual type code, using paired constructor and matcher
+views. Lean proves the affine compiler, comparison reductions, canonical
+round-trip decoding, and linear encoding size. This is not a complete checker;
+inconsistent views can give misleading answers. The original machine stays
+unchanged.
+
+```sh
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o Bcki.olean Bcki.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o DualSyntax.olean DualSyntax.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o DualTypes.olean DualTypes.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true BckiChecks.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true DualSyntaxChecks.lean
+LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true DualTypesChecks.lean
+python3 -m unittest -v test_dual_syntax test_machine
+```
+
+Build `RawMachine.olean` first as above. See the
+[validation record](validation-dual.txt) for the complete dependency audit.
 
 ```sh
 LEAN_PATH=. ~/.elan/bin/lean +leanprover/lean4:v4.32.1 -DwarningAsError=true -o SelfHosting.olean SelfHosting.lean

@@ -1,0 +1,46 @@
+DualSyntaxChecks.lean:2:0: error: unknown module prefix 'DualSyntax'
+
+No directory 'DualSyntax' or file 'DualSyntax.olean' in the search path entries:
+.
+/home/jpt4/.elan/toolchains/leanprover--lean4---v4.32.1/lib/lean
+'Bcki.Dual.equal_correct' depends on axioms: [propext, Quot.sound]
+'Bcki.Dual.same_iff' depends on axioms: [propext]
+'Bcki.Dual.encode_closed' depends on axioms: [propext]
+DualSyntaxChecks.lean:16:70: error(lean.unknownIdentifier): Unknown identifier `mixed_accepts`
+DualSyntaxChecks.lean:17:24: error: Function expected at
+  nodes
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (encode tree)
+
+Hint: The identifier `nodes` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+DualSyntaxChecks.lean:17:52: error: Function expected at
+  branches
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  tree
+
+Hint: The identifier `branches` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+DualSyntaxChecks.lean:18:2: error(lean.unknownIdentifier): Unknown identifier `encode_size`
+DualSyntaxChecks.lean:20:14: error(lean.unknownIdentifier): Unknown constant `mixed_accepts`
+DualSyntaxChecks.lean:21:14: error(lean.unknownIdentifier): Unknown constant `encode_size`
+'Bcki.Dual.equal_correct' depends on axioms: [propext, Quot.sound]
+'Bcki.Dual.same_iff' depends on axioms: [propext]
+'Bcki.Dual.encode_closed' depends on axioms: [propext]
+'Bcki.Dual.mixed_accepts' depends on axioms: [propext, Quot.sound]
+'Bcki.Dual.encode_size' depends on axioms: [propext, Quot.sound]
+DualSyntaxChecks.lean:23:24: error: Function expected at
+  decode
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (encode tree)
+
+Hint: The identifier `decode` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+DualSyntaxChecks.lean:23:60: error(lean.unknownIdentifier): Unknown identifier `encode_round_trip`
+DualSyntaxChecks.lean:24:14: error(lean.unknownIdentifier): Unknown constant `encode_round_trip`

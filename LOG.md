@@ -805,3 +805,24 @@ See [the analysis note](docs/log/2026-10-24-incompleteness-ex-machina-analysis.m
 - **Artifacts.** [Result and full assumptions](docs/log/2026-11-29-affine-self-hosting-obstructions.md),
   [proofs](code/affine-reflection/SelfHosting.lean),
   [validation](code/affine-reflection/validation-self-hosting.txt).
+
+## 2026-11-29 — Pure BCKI comparison with dual syntax views
+
+- **Positive result.** Built a fixed 35-node pure BCKI comparator for arbitrary
+  finite binary trees. Inputs contain constructor and structurally generated
+  matcher views; no host equality opcode or bound-specific rebuild is used.
+- **Constructive proofs.** Verified affine bracket compilation, all-size
+  directed comparison reductions, purity, canonical round-trip decoding,
+  and a linear encoding-size bound. Applied the component to every actual
+  RawMachine type constructor through an injective serialization.
+- **Boundary.** Proved that mismatched views can mislead the comparator.
+  The negative view is specialized executable matching code; this is not
+  passive syntax or a complete checker. The old native-interface and uniform
+  simple-type obstructions remain valid. Whole-system self-hosting is open.
+- **Validation.** Seventeen new and 57 existing Lean acceptance examples
+  passed, as did all 20 Python tests. Added theorem dependencies exclude
+  classical choice and sorry. An incidental choice dependency from generic
+  Nat equality simplification was removed. The original machine is unchanged.
+- **Artifacts.** [Result, prerequisites, and encoding audit](docs/log/2026-11-29-dual-syntax-bcki.md),
+  [ADR and AAR](nachlass/refinement/ADR-0012-dual-syntax.md),
+  [validation](code/affine-reflection/validation-dual.txt).

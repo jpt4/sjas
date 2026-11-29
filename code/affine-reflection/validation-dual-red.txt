@@ -1,0 +1,38 @@
+test_dual_syntax (unittest.loader._FailedTest.test_dual_syntax) ... ERROR
+
+======================================================================
+ERROR: test_dual_syntax (unittest.loader._FailedTest.test_dual_syntax)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dual_syntax
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jpt4/code/proflog/sjas/.worktrees/affine-dual-code/code/affine-reflection/test_dual_syntax.py", line 6, in <module>
+    from dual_syntax import (
+ModuleNotFoundError: No module named 'dual_syntax'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+test_dual_syntax (unittest.loader._FailedTest.test_dual_syntax) ... ERROR
+
+======================================================================
+ERROR: test_dual_syntax (unittest.loader._FailedTest.test_dual_syntax)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dual_syntax
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jpt4/code/proflog/sjas/.worktrees/affine-dual-code/code/affine-reflection/test_dual_syntax.py", line 6, in <module>
+    from dual_syntax import (
+ImportError: cannot import name 'decode' from 'dual_syntax' (/home/jpt4/code/proflog/sjas/.worktrees/affine-dual-code/code/affine-reflection/dual_syntax.py). Did you mean: 'encode'?
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)
