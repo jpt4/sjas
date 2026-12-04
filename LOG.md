@@ -826,3 +826,25 @@ See [the analysis note](docs/log/2026-10-24-incompleteness-ex-machina-analysis.m
 - **Artifacts.** [Result, prerequisites, and encoding audit](docs/log/2026-11-29-dual-syntax-bcki.md),
   [ADR and AAR](nachlass/refinement/ADR-0012-dual-syntax.md),
   [validation](code/affine-reflection/validation-dual.txt).
+
+## 2026-12-04 — Review of the affine reflection machine
+
+- **Request.** The user asked for a review of Astra's work (the Codex
+  session, model gpt-6-astra, 2026-11-27 to 11-29) on concrete computational
+  models of self-justification.
+- **Reproduced.** From a clean archive of `f3e87f01`:
+  - nine Lean modules build;
+  - six check suites, the demo and 20 Python tests pass;
+  - no axiom report lists choice or sorry.
+- **Added.** `GodelCheck.lean` proves that the machine accepts neither the
+  Gödel type `G` nor `Box G -o Bot`, while accepting `Box Bot -o Bot`.
+  `□G → □⊥` needs an unknown proof twice, so the machine shows executably
+  where G2's argument uses contraction.
+- **Verdict.** The model is sound, honestly scoped and verified. It shows how
+  self-justification is possible, but the language it justifies cannot copy,
+  and so cannot compute much. The dual-syntax comparator and the unfinished
+  clocked checker (ADR-0013, uncommitted) both get power from work carried
+  inside the input. That is λᶜᵉʳᵗ's income question; a BCKI compiler would
+  not settle it.
+- **Artifacts.** [Review](docs/log/2026-12-04-review-of-affine-reflection.md),
+  [check](code/affine-reflection/GodelCheck.lean).
