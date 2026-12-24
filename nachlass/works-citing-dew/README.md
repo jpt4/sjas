@@ -31,7 +31,7 @@ checksums for PDFs, PPTX, and captured HTML files.
 | Sebti, "The Status of Mathematical Induction in an Axiomatic System" | `Sebti_R/sebti2014_status_mathematical_induction_axiomatic_system.pdf` | Thesis material citing Willard 2001. |
 | Kant, Perez-Escobar, and Sarikaya, "Three Roles of Empirical Information in Philosophy" | `Kant_PerezEscobar_Sarikaya/kant_perez_escobar_sarikaya2021_three_roles_empirical_information_philosophy.pdf` | Philosophical discussion citing Willard 2001 as a precision reference. |
 | Cheng, "Exploring the Foundational Significance of Godel's Incompleteness Theorems" | `Cheng_Y/cheng2022_exploring_foundational_significance_godel_incompleteness.pdf` | Survey discussion citing Willard 2001 and 2006. |
-| Ganea, "A Remark on a Relational Version of Robinson's Arithmetic Q" | existing `Ganea_M_2015_A_Remark_on_a_Relational_Version_of_Robinsons_Arithmetic_Q/...pdf` | Already present; directly adjacent to Willard's Robinson-Q/tableaux boundary. |
+| Ganea, "A Remark on a Relational Version of Robinson's Arithmetic Q" | existing `Ganea_M_2015/romanian-studies.pdf` | Already present; directly adjacent to Willard's Robinson-Q/tableaux boundary. |
 | Penchev, "Dan Willard's Self-verifying theories" | `Penchev_V/dan-willards-self-verifying-theories.wordpress.html` and existing `Penchev_V/dan-willard-1.pptx` | Existing note and slide witness plus captured public blog page. |
 
 ## Public Or Cited Records Not Archived As Full Text

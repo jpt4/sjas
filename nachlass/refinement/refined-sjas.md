@@ -146,9 +146,7 @@ closed category, if there is a weakly point-surjective `f : A × A → B`, then
 **every** endomorphism `t : B → B` has a fixed point. Cantor, Russell, Tarski,
 Turing and Gödel's *First* theorem are the contrapositive: exhibit a
 fixed-point-free `t`, conclude no such `f` exists. (Yanofsky develops the family;
-the held witness is `../../lit/(Elements in Applied Category Theory) Noson S.
-Yanofsky - Theoretical Computer Science for the Working Category
-Theorist-Cambridge University Press (2022).pdf`.)
+the held witness is `../../lit/yanofsky2022.pdf`.)
 
 What Lawvere gives is **existence**, and it costs almost no theory. Kleene's
 recursion theorem is the arithmetic form, and every affirmative system in the
